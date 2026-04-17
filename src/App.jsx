@@ -23,17 +23,21 @@ import { useState } from "react";
 import Sidebar from "./components/Sidebar";
 import Header from "./components/Header";
 import MainContent from "./components/MainContent";
+import { useThemeStore } from "./store/useThemeStore";
 
 export default function App() {
   // TODO (Section 1): Migrate activeNav to Zustand uiStore
   const [activeNav, setActiveNav] = useState("dashboard");
+  const {theme, toggleTheme} = useThemeStore()
+
+  const isLightTheme = theme==="light"
 
   return (
-    <div className="flex h-screen overflow-hidden bg-slate-100">
-      <Sidebar activeNav={activeNav} setActiveNav={setActiveNav} />
+    <div className={`flex h-screen overflow-hidden ${isLightTheme ? "bg-slate-100" : "bg-slate-950"} `}>
+      <Sidebar activeNav={activeNav} setActiveNav={setActiveNav} toggleTheme={toggleTheme} isLightTheme={isLightTheme}/>
       <div className="flex flex-col flex-1 overflow-hidden">
-        <Header />
-        <MainContent />
+        <Header isLightTheme={isLightTheme} toggleTheme={toggleTheme} />
+        <MainContent isLightTheme={isLightTheme} />
       </div>
     </div>
   );

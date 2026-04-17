@@ -20,7 +20,7 @@ const IconPlus = () => (
   </svg>
 );
 
-export default function ProductCard({ product }) {
+export default function ProductCard({ product, isLightTheme = true }) {
   const { emoji, bgGradient, badge, category, name, description, price, oldPrice } = product;
 
   // TODO (Section 3): Replace this with useCartStore
@@ -29,7 +29,11 @@ export default function ProductCard({ product }) {
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/80 group">
+    <div className={`rounded-2xl border overflow-hidden transition-all duration-300 group ${
+      isLightTheme 
+        ? "bg-white border-slate-200 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-slate-200/80" 
+        : "bg-slate-900 border-slate-800 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-indigo-500/10"
+    }`}>
 
       {/* Product image area */}
       <div
@@ -49,19 +53,19 @@ export default function ProductCard({ product }) {
         <p className="text-[11px] font-semibold text-indigo-500 uppercase tracking-wide mb-1">
           {category}
         </p>
-        <h3 className="text-sm font-bold text-slate-800 mb-1" style={{ fontFamily: "Sora, sans-serif" }}>
+        <h3 className={`text-sm font-bold mb-1 ${isLightTheme ? "text-slate-800" : "text-white"}`} style={{ fontFamily: "Sora, sans-serif" }}>
           {name}
         </h3>
-        <p className="text-xs text-slate-400 mb-4 leading-relaxed">{description}</p>
+        <p className={`text-xs mb-4 leading-relaxed ${isLightTheme ? "text-slate-400" : "text-slate-500"}`}>{description}</p>
 
         <div className="flex items-center justify-between">
           {/* Price */}
           <div className="flex items-baseline gap-1.5">
-            <span className="text-lg font-bold text-slate-900" style={{ fontFamily: "Sora, sans-serif" }}>
+            <span className={`text-lg font-bold ${isLightTheme ? "text-slate-900" : "text-white"}`} style={{ fontFamily: "Sora, sans-serif" }}>
               {price}
             </span>
             {oldPrice && (
-              <span className="text-xs text-slate-400 line-through">{oldPrice}</span>
+              <span className={`text-xs line-through ${isLightTheme ? "text-slate-400" : "text-slate-500"}`}>{oldPrice}</span>
             )}
           </div>
 

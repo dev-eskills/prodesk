@@ -136,21 +136,25 @@ const IconPlus = () => (
 );
 
 // ─── Section Header ───────────────────────────────────────────
-function SectionHeader({ title, subtitle, tag, action }) {
+function SectionHeader({ title, subtitle, tag, action, isLightTheme = true }) {
   return (
     <div className="flex items-start justify-between mb-4">
       <div>
         <div className="flex items-center gap-3 mb-1">
-          <h2 className="text-base font-bold text-slate-800" style={{ fontFamily: "Sora, sans-serif" }}>
+          <h2 className={`text-base font-bold ${isLightTheme ? "text-slate-800" : "text-white"}`} style={{ fontFamily: "Sora, sans-serif" }}>
             {title}
           </h2>
           {tag && (
-            <span className="text-[11px] font-semibold text-indigo-600 bg-indigo-50 border border-indigo-100 px-2.5 py-0.5 rounded-md">
+            <span className={`text-[11px] font-semibold px-2.5 py-0.5 rounded-md border ${
+              isLightTheme 
+                ? "text-indigo-600 bg-indigo-50 border-indigo-100" 
+                : "text-indigo-400 bg-indigo-500/10 border-indigo-500/20"
+            }`}>
               {tag}
             </span>
           )}
         </div>
-        {subtitle && <p className="text-sm text-slate-400">{subtitle}</p>}
+        {subtitle && <p className={`text-sm ${isLightTheme ? "text-slate-400" : "text-slate-500"}`}>{subtitle}</p>}
       </div>
       {action}
     </div>
@@ -158,9 +162,9 @@ function SectionHeader({ title, subtitle, tag, action }) {
 }
 
 // ─── Component ───────────────────────────────────────────────
-export default function MainContent() {
+export default function MainContent({ isLightTheme = true }) {
   return (
-    <main className="flex-1 overflow-y-auto p-7 bg-slate-100">
+    <main className={`flex-1 overflow-y-auto p-7 transition-colors duration-300 ${isLightTheme ? "bg-slate-100" : "bg-slate-950"}`}>
 
       {/* ── Welcome Banner ── */}
       <div className="relative rounded-2xl p-7 mb-6 overflow-hidden"
@@ -191,18 +195,22 @@ export default function MainContent() {
       {/* ── KPI Stat Cards ── */}
       <div className="grid grid-cols-4 gap-3.5 mb-7">
         {STATS.map(({ label, value, change, dir, iconBg, iconColor, Icon }) => (
-          <div key={label} className="bg-white rounded-2xl border border-slate-200 p-5">
-            <div className="flex items-center gap-2 text-xs font-medium text-slate-500 mb-3">
-              <span className={`w-7 h-7 rounded-lg flex items-center justify-center ${iconBg} ${iconColor}`}>
+          <div key={label} className={`rounded-2xl border p-5 transition-all ${
+            isLightTheme ? "bg-white border-slate-200" : "bg-slate-900 border-slate-800"
+          }`}>
+            <div className={`flex items-center gap-2 text-xs font-medium mb-3 ${isLightTheme ? "text-slate-500" : "text-slate-400"}`}>
+              <span className={`w-7 h-7 rounded-lg flex items-center justify-center ${
+                isLightTheme ? `${iconBg} ${iconColor}` : "bg-white/5 text-white"
+              }`}>
                 <Icon />
               </span>
               {label}
             </div>
-            <p className="text-2xl font-bold text-slate-900 mb-1" style={{ fontFamily: "Sora, sans-serif" }}>
+            <p className={`text-2xl font-bold mb-1 ${isLightTheme ? "text-slate-900" : "text-white"}`} style={{ fontFamily: "Sora, sans-serif" }}>
               {value}
             </p>
             <p className={`text-xs font-medium ${dir === "up" ? "text-emerald-600" : "text-rose-400"}`}>
-              {dir === "up" ? "↑" : "↓"} {change} vs last month
+              {dir === "up" ? "↑" : "↓"} {change} <span className={isLightTheme ? "text-slate-400" : "text-slate-500"}>vs last month</span>
             </p>
           </div>
         ))}
@@ -214,11 +222,12 @@ export default function MainContent() {
         subtitle="Add-to-cart functionality wired with Zustand in Section 3"
         tag="Section 3 — Cart Store"
         action={<span className="text-sm text-indigo-500 font-medium cursor-pointer hover:text-indigo-700">View All →</span>}
+        isLightTheme={isLightTheme}
       />
 
       <div className="grid grid-cols-3 gap-4 mb-7">
         {PRODUCTS.map((product) => (
-          <ProductCard key={product.id} product={product} />
+          <ProductCard key={product.id} product={product} isLightTheme={isLightTheme} />
         ))}
       </div>
 
@@ -227,6 +236,7 @@ export default function MainContent() {
         title="Orders & Task Management"
         subtitle="Edit / Delete / Status logic powered by Zustand in Section 4"
         tag="Section 4 — Task Store"
+        isLightTheme={isLightTheme}
         action={
           <button className="flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-lg transition-colors">
             <IconPlus /> New Task
@@ -234,24 +244,26 @@ export default function MainContent() {
         }
       />
 
-      <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden mb-7">
+      <div className={`rounded-2xl border overflow-hidden mb-7 transition-all ${
+        isLightTheme ? "bg-white border-slate-200" : "bg-slate-900 border-slate-800"
+      }`}>
         <table className="w-full border-collapse">
           <thead>
-            <tr className="bg-slate-50 border-b border-slate-100">
-              <th className="text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider px-4 py-3">
+            <tr className={isLightTheme ? "bg-slate-50 border-b border-slate-100" : "bg-white/5 border-b border-white/5"}>
+              <th className={`text-left text-[11px] font-semibold uppercase tracking-wider px-4 py-3 ${isLightTheme ? "text-slate-500" : "text-slate-400"}`}>
                 Task / Order
               </th>
-              <th className="text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider px-4 py-3">
+              <th className={`text-left text-[11px] font-semibold uppercase tracking-wider px-4 py-3 ${isLightTheme ? "text-slate-500" : "text-slate-400"}`}>
                 Status
               </th>
-              <th className="text-left text-[11px] font-semibold text-slate-500 uppercase tracking-wider px-4 py-3">
+              <th className={`text-left text-[11px] font-semibold uppercase tracking-wider px-4 py-3 ${isLightTheme ? "text-slate-500" : "text-slate-400"}`}>
                 Actions
               </th>
             </tr>
           </thead>
           <tbody>
             {TASKS.map((task) => (
-              <TaskRow key={task.id} task={task} />
+              <TaskRow key={task.id} task={task} isLightTheme={isLightTheme} />
             ))}
           </tbody>
         </table>

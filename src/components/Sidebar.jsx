@@ -54,20 +54,22 @@ const NAV_ITEMS = [
 ];
 
 // ─── Component ───────────────────────────────────────────────
-export default function Sidebar({ activeNav, setActiveNav }) {
+export default function Sidebar({ activeNav, setActiveNav, isLightTheme = true }) {
   return (
-    <aside className="w-60 bg-slate-900 flex flex-col flex-shrink-0 border-r border-white/5 relative overflow-hidden">
+    <aside className={`w-60 flex flex-col flex-shrink-0 border-r relative overflow-hidden transition-colors duration-300 ${
+      isLightTheme ? "bg-white border-slate-200" : "bg-slate-900 border-white/5"
+    }`}>
 
       {/* Ambient glow */}
       <div className="absolute -top-16 -left-16 w-48 h-48 rounded-full bg-indigo-500/10 blur-2xl pointer-events-none" />
 
       {/* Logo */}
-      <div className="flex items-center gap-3 px-5 py-5 border-b border-white/5">
+      <div className={`flex items-center gap-3 px-5 py-5 border-b ${isLightTheme ? "border-slate-100" : "border-white/5"}`}>
         <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-400 flex items-center justify-center text-white font-bold text-sm flex-shrink-0">
           P
         </div>
         <div>
-          <div className="text-white font-bold text-base leading-none mb-1" style={{ fontFamily: "Sora, sans-serif" }}>
+          <div className={`${isLightTheme ? "text-slate-900" : "text-white"} font-bold text-base leading-none mb-1`} style={{ fontFamily: "Sora, sans-serif" }}>
             ProDash
           </div>
           <span className="text-[10px] font-semibold text-indigo-400 bg-indigo-400/10 px-2 py-0.5 rounded tracking-wide uppercase">
@@ -78,7 +80,7 @@ export default function Sidebar({ activeNav, setActiveNav }) {
 
       {/* Navigation */}
       <nav className="flex-1 px-3 pt-5">
-        <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest px-2 mb-2">
+        <p className={`text-[10px] font-semibold uppercase tracking-widest px-2 mb-2 ${isLightTheme ? "text-slate-400" : "text-slate-500"}`}>
           Main Menu
         </p>
 
@@ -90,8 +92,8 @@ export default function Sidebar({ activeNav, setActiveNav }) {
               w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg mb-0.5 text-left text-sm font-medium transition-all
               relative
               ${activeNav === id
-                ? "bg-indigo-500/15 text-white"
-                : "text-slate-400 hover:bg-white/5 hover:text-white"
+                ? (isLightTheme ? "bg-indigo-50 text-indigo-600" : "bg-indigo-500/15 text-white")
+                : (isLightTheme ? "text-slate-500 hover:bg-slate-50 hover:text-slate-900" : "text-slate-400 hover:bg-white/5 hover:text-white")
               }
             `}
           >
@@ -110,30 +112,34 @@ export default function Sidebar({ activeNav, setActiveNav }) {
         ))}
 
         {/* Divider */}
-        <div className="my-3 border-t border-white/5" />
+        <div className={`my-3 border-t ${isLightTheme ? "border-slate-100" : "border-white/5"}`} />
 
-        <p className="text-[10px] font-semibold text-slate-500 uppercase tracking-widest px-2 mb-2">
+        <p className={`text-[10px] font-semibold uppercase tracking-widest px-2 mb-2 ${isLightTheme ? "text-slate-400" : "text-slate-500"}`}>
           Settings
         </p>
-        <button className="w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium text-slate-400 hover:bg-white/5 hover:text-white transition-all">
+        <button className={`w-full flex items-center gap-2.5 px-3 py-2.5 rounded-lg text-sm font-medium transition-all ${
+          isLightTheme ? "text-slate-500 hover:bg-slate-50 hover:text-slate-900" : "text-slate-400 hover:bg-white/5 hover:text-white"
+        }`}>
           <IconSettings />
           Preferences
         </button>
       </nav>
 
       {/* User Profile + Logout */}
-      <div className="p-3 border-t border-white/5">
-        <div className="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-white/[0.04] hover:bg-white/[0.07] cursor-pointer transition-colors">
+      <div className={`p-3 border-t ${isLightTheme ? "border-slate-100" : "border-white/5"}`}>
+        <div className={`flex items-center gap-2.5 px-3 py-2.5 rounded-xl cursor-pointer transition-colors ${
+          isLightTheme ? "bg-slate-50 hover:bg-slate-100" : "bg-white/[0.04] hover:bg-white/[0.07]"
+        }`}>
           {/* Avatar */}
           <div className="w-8 h-8 rounded-full bg-gradient-to-br from-indigo-500 to-violet-400 flex items-center justify-center text-white font-bold text-xs flex-shrink-0">
             AJ
           </div>
           <div className="flex-1 min-w-0">
-            <p className="text-white text-sm font-semibold truncate">Alex Johnson</p>
+            <p className={`text-sm font-semibold truncate ${isLightTheme ? "text-slate-900" : "text-white"}`}>Alex Johnson</p>
             <p className="text-slate-500 text-xs truncate">Admin</p>
           </div>
           {/* Logout icon */}
-          <button className="text-slate-600 hover:text-rose-400 transition-colors">
+          <button className={`transition-colors ${isLightTheme ? "text-slate-400 hover:text-rose-500" : "text-slate-600 hover:text-rose-400"}`}>
             <IconLogout />
           </button>
         </div>

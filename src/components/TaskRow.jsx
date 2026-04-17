@@ -8,11 +8,11 @@
 //     Edit   → useTaskStore.getState().setEditingTask(task)
 // ============================================================
 
-const STATUS_STYLES = {
-  "In Progress": "bg-indigo-500/10 text-indigo-600 before:bg-indigo-400",
-  "Pending":     "bg-amber-400/10  text-amber-700  before:bg-amber-400",
-  "Completed":   "bg-emerald-500/10 text-emerald-700 before:bg-emerald-400",
-};
+const STATUS_STYLES = (isLightTheme) => ({
+  "In Progress": `before:bg-indigo-400 ${isLightTheme ? "bg-indigo-50 text-indigo-600" : "bg-indigo-500/10 text-indigo-400"}`,
+  "Pending":     `before:bg-amber-400  ${isLightTheme ? "bg-amber-50  text-amber-700"  : "bg-amber-400/10  text-amber-400"}`,
+  "Completed":   `before:bg-emerald-400 ${isLightTheme ? "bg-emerald-50 text-emerald-700" : "bg-emerald-500/10 text-emerald-400"}`,
+});
 
 const PRIORITY_DOT = {
   high: "bg-rose-400",
@@ -34,9 +34,9 @@ const IconTrash = () => (
   </svg>
 );
 
-export default function TaskRow({ task }) {
+export default function TaskRow({ task, isLightTheme = true }) {
   const { name, meta, status, priority } = task;
-  const statusStyle = STATUS_STYLES[status] ?? "";
+  const statusStyle = STATUS_STYLES(isLightTheme)[status] ?? "";
   const dotColor = PRIORITY_DOT[priority] ?? "bg-slate-400";
 
   // TODO (Section 4): Replace with useTaskStore actions
@@ -44,21 +44,21 @@ export default function TaskRow({ task }) {
   const handleDelete = () => console.log("TODO: wire useTaskStore — deleteTask(task.id)");
 
   return (
-    <tr className="group hover:bg-slate-50 transition-colors">
+    <tr className={`group transition-colors ${isLightTheme ? "hover:bg-slate-50" : "hover:bg-white/5"}`}>
 
       {/* Task name + meta */}
-      <td className="px-4 py-3.5 border-b border-slate-100">
+      <td className={`px-4 py-3.5 border-b ${isLightTheme ? "border-slate-100" : "border-white/5"}`}>
         <div className="flex items-start gap-2">
           <span className={`mt-1.5 w-2 h-2 rounded-full flex-shrink-0 ${dotColor}`} />
           <div>
-            <p className="text-sm font-semibold text-slate-800">{name}</p>
-            <p className="text-xs text-slate-400 mt-0.5">{meta}</p>
+            <p className={`text-sm font-semibold ${isLightTheme ? "text-slate-800" : "text-white"}`}>{name}</p>
+            <p className={`text-xs mt-0.5 ${isLightTheme ? "text-slate-400" : "text-slate-500"}`}>{meta}</p>
           </div>
         </div>
       </td>
 
       {/* Status pill */}
-      <td className="px-4 py-3.5 border-b border-slate-100">
+      <td className={`px-4 py-3.5 border-b ${isLightTheme ? "border-slate-100" : "border-white/5"}`}>
         <span
           className={`
             inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1 rounded-full
@@ -71,17 +71,25 @@ export default function TaskRow({ task }) {
       </td>
 
       {/* Action buttons */}
-      <td className="px-4 py-3.5 border-b border-slate-100">
+      <td className={`px-4 py-3.5 border-b ${isLightTheme ? "border-slate-100" : "border-white/5"}`}>
         <div className="flex items-center gap-2">
           <button
             onClick={handleEdit}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-600 bg-white hover:border-indigo-300 hover:text-indigo-600 hover:bg-indigo-50 transition-all"
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition-all ${
+              isLightTheme 
+                ? "border-slate-200 text-slate-600 bg-white hover:border-indigo-300 hover:text-indigo-600 hover:bg-indigo-50" 
+                : "border-slate-700 text-slate-400 bg-slate-800 hover:border-indigo-500/50 hover:text-indigo-400 hover:bg-indigo-500/10"
+            }`}
           >
             <IconEdit /> Edit
           </button>
           <button
             onClick={handleDelete}
-            className="inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-slate-200 text-slate-500 bg-white hover:border-rose-300 hover:text-rose-400 hover:bg-rose-50 transition-all"
+            className={`inline-flex items-center gap-1.5 text-xs font-semibold px-2.5 py-1.5 rounded-lg border transition-all ${
+              isLightTheme 
+                ? "border-slate-200 text-slate-500 bg-white hover:border-rose-300 hover:text-rose-400 hover:bg-rose-50" 
+                : "border-slate-700 text-slate-500 bg-slate-800 hover:border-rose-500/50 hover:text-rose-400 hover:bg-rose-500/10"
+            }`}
           >
             <IconTrash /> Delete
           </button>
